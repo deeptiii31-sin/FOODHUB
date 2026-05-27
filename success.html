@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Success</title>
+<link rel="stylesheet" href="checkout.css">
+<style>
+
+.success{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.tick{
+font-size:120px;
+animation:pop .6s ease;
+}
+
+@keyframes pop{
+
+0%{
+transform:scale(0);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.success h1{
+margin:20px 0;
+color:#27ae60;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="success">
+
+<div class="tick">
+✅
+</div>
+
+<h1>
+Order Placed Successfully
+</h1>
+
+<p>
+Preparing your delicious food...
+</p>
+
+<br>
+
+<a href="track.html">
+Track Order
+</a>
+
+</div>
+
+</body>
+</html>

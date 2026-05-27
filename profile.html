@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f6f8fc;
+    color:#222;
+}
+
+.container{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:260px;
+    background:#e23744;
+    color:#fff;
+    padding:35px 25px;
+    position:sticky;
+    top:0;
+    height:100vh;
+}
+
+.sidebar h2{
+    margin-bottom:40px;
+    font-size:2rem;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:14px 16px;
+    margin-bottom:8px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    font-size:1.05rem;
+}
+
+.sidebar li:hover{
+    background:rgba(255,255,255,.15);
+    transform:translateX(5px);
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.content{
+    flex:1;
+    padding:35px;
+}
+
+#contentArea{
+    max-width:1400px;
+}
+
+/* ================= TOP ROW ================= */
+
+.top-row{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.welcome-card,
+.profile-card,
+.mini-card,
+.dashboard-box{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+}
+
+.welcome-card{
+    padding:30px;
+}
+
+.welcome-card h2{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.welcome-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+.profile-card{
+    padding:30px;
+}
+
+.profile-card h2{
+    margin-bottom:8px;
+}
+
+.profile-card p{
+    color:#666;
+    margin-bottom:20px;
+}
+
+/* ================= BUTTON ================= */
+
+button{
+    background:#e23744;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:500;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(226,55,68,.3);
+}
+
+/* ================= STATS ================= */
+
+.stats-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.mini-card{
+    padding:25px;
+    text-align:center;
+    transition:.3s;
+}
+
+.mini-card:hover{
+    transform:translateY(-5px);
+}
+
+.mini-card h2{
+    font-size:2rem;
+    color:#e23744;
+    margin-bottom:8px;
+}
+
+.mini-card p{
+    color:#666;
+    font-weight:500;
+}
+
+/* ================= BOTTOM ROW ================= */
+
+.bottom-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.dashboard-box{
+    padding:25px;
+    min-height:320px;
+}
+
+.dashboard-box h3{
+    margin-bottom:20px;
+    font-size:1.3rem;
+}
+
+.dashboard-box p{
+    margin-bottom:12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+    .top-row{
+        grid-template-columns:1fr;
+    }
+
+    .stats-row{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .bottom-row{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .content{
+        padding:20px;
+    }
+
+    .stats-row{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>👤 My Account</h2>
+
+        <ul>
+            <li onclick="loadDashboard()">🏠 Dashboard</li>
+            <li onclick="loadOrders()">📦 Orders</li>
+            <li onclick="loadWishlist()">❤️ Wishlist</li>
+            <li onclick="loadCart()">🛒 Cart</li>
+            <li onclick="loadAddress()">📍 Addresses</li>
+            <li onclick="loadEditProfile()">✏️ Edit Profile</li>
+            <li onclick="loadSettings()">⚙️ Settings</li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <div id="contentArea">
+
+            <!-- Top Row -->
+            <div class="top-row">
+
+                <div class="welcome-card">
+                    <h2>Welcome Back 👋</h2>
+                    <p>
+                        Manage your orders, wishlist,
+                        profile and addresses.
+                    </p>
+                </div>
+
+                <div class="profile-card">
+                    <h2 id="userName">Guest User</h2>
+                    <p id="userEmail">guest@example.com</p>
+
+                    <button onclick="editProfile()">
+                        Edit Profile
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+
+                <div class="mini-card">
+                    <h2 id="wishlistCount">0</h2>
+                    <p>❤️ Wishlist</p>
+                </div>
+
+                <div class="mini-card">
+                    <h2 id="cartCount">0</h2>
+                    <p>🛒 Cart</p>
+                </div>
+
+                <div class="mini-card">
+                    <h2>5</h2>
+                    <p>📦 Orders</p>
+                </div>
+
+                <div class="mini-card">
+                    <h2>2</h2>
+                    <p>📍 Addresses</p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="bottom-row">
+
+                <div class="dashboard-box">
+                    <h3>Recent Orders</h3>
+                    <div id="recentOrders"></div>
+                </div>
+
+                <div class="dashboard-box">
+                    <h3>Wishlist Preview</h3>
+                    <div id="wishlistPreview"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("userName").innerText =
+localStorage.getItem("userName") || "Guest User";
+
+document.getElementById("userEmail").innerText =
+localStorage.getItem("userEmail") || "guest@example.com";
+
+const wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+document.getElementById("wishlistCount").innerText =
+wishlist.length;
+
+const cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartTotal = 0;
+
+cart.forEach(item=>{
+cartTotal += item.qty;
+});
+
+document.getElementById("cartCount").innerText =
+cartTotal;
+
+function editProfile(){
+
+const name =
+prompt("Enter Name");
+
+const email =
+prompt("Enter Email");
+
+if(name)
+localStorage.setItem("userName",name);
+
+if(email)
+localStorage.setItem("userEmail",email);
+
+location.reload();
+
+}
+function loadDashboard(){
+    location.reload();
+}
+
+//address section
+function loadAddress(){
+
+const savedAddress =
+localStorage.getItem("userAddress") || "";
+
+document.getElementById("contentArea").innerHTML = `
+
+<h2>📍 My Address</h2>
+
+<textarea
+id="addressInput"
+style="
+width:100%;
+height:150px;
+padding:15px;
+margin-top:15px;
+border-radius:10px;
+">
+${savedAddress}
+</textarea>
+
+<br><br>
+
+<button onclick="saveAddress()">
+Save Address
+</button>
+
+`;
+
+}
+
+//save address funtion
+function saveAddress(){
+
+const address =
+document.getElementById("addressInput").value;
+
+localStorage.setItem(
+"userAddress",
+address
+);
+
+alert("✅ Address Saved");
+
+}
+
+//edit profile section
+function loadEditProfile(){
+
+const name =
+localStorage.getItem("userName") || "";
+
+const email =
+localStorage.getItem("userEmail") || "";
+
+document.getElementById("contentArea").innerHTML = `
+
+<h2>✏️ Edit Profile</h2>
+
+<input
+id="nameInput"
+value="${name}"
+placeholder="Full Name"
+style="
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+">
+
+<input
+id="emailInput"
+value="${email}"
+placeholder="Email Address"
+style="
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+">
+
+<button onclick="saveProfile()">
+Save Changes
+</button>
+
+`;
+
+}
+
+//save profile section
+function saveProfile(){
+
+const name =
+document.getElementById("nameInput").value;
+
+const email =
+document.getElementById("emailInput").value;
+
+localStorage.setItem(
+"userName",
+name
+);
+
+localStorage.setItem(
+"userEmail",
+email
+);
+
+alert("✅ Profile Updated");
+
+}
+
+
+//LoadOrders
+function loadOrders(){
+
+const orders =
+JSON.parse(localStorage.getItem("orders")) || [];
+
+let html = "<h2>📦 Order History</h2>";
+
+if(orders.length===0){
+
+html += "<p>No Orders Yet</p>";
+
+}else{
+
+orders.forEach((order,index)=>{
+
+html += `
+
+<div class="card">
+
+<h3>Order #${index+1}</h3>
+
+<p>Date: ${order.date}</p>
+
+<p>Total: ₹${order.total}</p>
+
+<button onclick="reorder(${index})">
+Reorder
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("contentArea").innerHTML = html;
+
+}
+
+//Reoder
+function reorder(index){
+
+const orders =
+JSON.parse(localStorage.getItem("orders")) || [];
+
+const order = orders[index];
+
+localStorage.setItem(
+"cart",
+JSON.stringify(order.items)
+);
+
+alert("🛒 Items Added To Cart");
+
+}
+
+//WISHLIST
+
+function loadWishlist(){
+
+const wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let html = "<h2>❤️ My Wishlist</h2>";
+
+if(wishlist.length===0){
+
+html += "<p>Wishlist Empty</p>";
+
+}else{
+
+wishlist.forEach(item=>{
+
+html += `
+
+<div class="card">
+
+<h3>${item.name}</h3>
+
+<p>₹${item.price}</p>
+
+<button onclick="addWishlistToCart(${item.id})">
+Add To Cart
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("contentArea").innerHTML = html;
+
+}
+
+//WISHLISTCART
+function addWishlistToCart(id){
+
+const wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+const cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+const item =
+wishlist.find(i=>i.id===id);
+
+if(item){
+
+cart.push({
+...item,
+qty:1
+});
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert("🛒 Added To Cart");
+
+}
+
+}
+
+//CARTSECTION
+function loadCart(){
+
+const cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let html = "<h2>🛒 My Cart</h2>";
+
+let total = 0;
+
+cart.forEach(item=>{
+
+total += item.price * item.qty;
+
+html += `
+
+<div class="card">
+
+<h3>${item.name}</h3>
+
+<p>Qty : ${item.qty}</p>
+
+<p>₹${item.price * item.qty}</p>
+
+</div>
+
+`;
+
+});
+
+html += `<h3>Total ₹${total}</h3>`;
+
+document.getElementById("contentArea").innerHTML = html;
+
+}
+
+//SettingSection
+function loadSettings(){
+
+document.getElementById("contentArea").innerHTML = `
+
+<h2>⚙️ Settings</h2>
+
+<button onclick="logoutUser()">
+🚪 Logout
+</button>
+
+`;
+
+}
+
+//LOGOUT
+function logoutUser(){
+
+localStorage.removeItem("userName");
+localStorage.removeItem("userEmail");
+
+alert("Logged Out");
+
+window.location.href = "index.html";
+
+}
+//contentAREA
+function renderWishlistPreview(){
+
+    const wishlist =
+    JSON.parse(localStorage.getItem("wishlist")) || [];
+
+    const container =
+    document.getElementById("wishlistPreview");
+
+    if(!container) return;
+
+    container.innerHTML = "";
+
+    if(wishlist.length === 0){
+        container.innerHTML =
+        "<p>No wishlist items yet ❤️</p>";
+        return;
+    }
+
+    wishlist.slice(0,4).forEach(item=>{
+
+        container.innerHTML += `
+        <p>❤️ ${item.name}</p>
+        `;
+
+    });
+
+}
+//preview wishlist
+//renderrecentorder
+renderWishlistPreview();
+renderRecentOrders();
+
+function renderRecentOrders(){
+
+    const orders =
+    JSON.parse(localStorage.getItem("orders")) || [];
+
+    const container =
+    document.getElementById("recentOrders");
+
+    if(!container) return;
+
+    container.innerHTML = "";
+
+    if(orders.length === 0){
+
+        container.innerHTML =
+        "<p>No recent orders yet 📦</p>";
+
+        return;
+    }
+
+    orders.slice(-3).reverse().forEach(order=>{
+
+        container.innerHTML += `
+        <div style="
+            padding:10px 0;
+            border-bottom:1px solid #eee;
+        ">
+            <h4>
+                📦 ${order.items.map(item => item.name).join(", ")}
+            </h4>
+
+            <p>🟢 ${order.status || "Delivered"}</p>
+
+            <p>₹${order.total}</p>
+
+            <small>${order.date}</small>
+
+        </div>
+        `;
+    });
+
+}
+
+
+
+//greet
+const hour = new Date().getHours();
+
+let greeting = "Welcome Back 👋";
+
+if(hour < 12) greeting = "Good Morning ☀️";
+else if(hour < 18) greeting = "Good Afternoon 🌤️";
+else greeting = "Good Evening 🌙";
+
+document.querySelector(".welcome-card h2").innerText = greeting;
+</script>
+
+</body>
+</html>
