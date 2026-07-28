@@ -22,4 +22,4 @@ User authentication system
 Cart and payment integration
 Backend and database connectivity
 Live order tracking system
-Admin dashboard for food management
+Admin dashboard for food management.
